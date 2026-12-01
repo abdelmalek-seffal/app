@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}فلاحي | فرص العمل الفلاحي{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="dot"></span> منصة العمل الفلاحي في الجزائر</span>
+    <h1>الأرض تجمعنا،<br><em>والعمل يقربنا.</em></h1>
+    <p>منصة واحدة تربط الفلاحين بالعمال، من نشر فرصة العمل إلى اختيار الفريق المناسب ومتابعة الطلبات.</p>
+    <div class="hero-actions"><a class="btn btn-primary btn-lg" href="{{ url_for('jobs') }}">اكتشف فرص العمل <span>←</span></a><a class="btn btn-light btn-lg" href="{{ url_for('register') }}">انضم إلى فلاحي</a></div>
+    <div class="hero-trust"><div class="avatar-stack"><i>ف</i><i>ع</i><i>م</i><i>+</i></div><span>مجتمع يجمع أصحاب المزارع والعمال</span></div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+    <div class="hero-photo"><div class="photo-overlay"><span class="photo-label">موسم حصاد جديد</span><b>فرصتك تبدأ من هنا</b></div></div>
+    <div class="floating-card floating-top"><span class="float-icon">🌾</span><span><b>فرص موسمية</b><small>تتجدد باستمرار</small></span><strong>+</strong></div>
+    <div class="floating-card floating-bottom"><span class="float-icon green">✓</span><span><b>طلبك في المتابعة</b><small>خطوة أقرب للعمل</small></span></div>
+    <div class="leaf-decoration leaf-a">✦</div><div class="leaf-decoration leaf-b">✧</div>
+  </div>
+</section>
+
+<section class="stats-strip">
+  <div><b>{{ stats.jobs }}</b><span>عرض عمل منشور</span></div><div><b>{{ stats.farmers }}</b><span>فلاح مسجل</span></div><div><b>{{ stats.workers }}</b><span>عامل مسجل</span></div><div class="stats-note"><span class="pulse-dot"></span> فرص جديدة في مختلف المناطق</div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading"><div><span class="eyebrow">ابدأ بالطريقة المناسبة</span><h2>من أنت في فلاحي؟</h2><p>تجربة واضحة تناسب دورك واحتياجاتك.</p></div></div>
+  <div class="role-grid">
+    <article class="role-card farmer-card"><div class="role-icon">🚜</div><span class="role-kicker">لأصحاب المزارع</span><h3>أنا فلاح</h3><p>انشر عرض العمل، حدّد عدد العمال والأجر، وتابع طلبات المترشحين من مكان واحد.</p><a href="{{ url_for('register') }}?role=farmer" class="text-link">أنشئ حساب فلاح <span>←</span></a><div class="role-watermark">🌿</div></article>
+    <article class="role-card worker-card"><div class="role-icon">🧑‍🌾</div><span class="role-kicker">للباحثين عن عمل</span><h3>أنا عامل</h3><p>اكتشف فرصاً قريبة منك، أظهر مهاراتك، وقدّم طلبك بسهولة وتابع الرد.</p><a href="{{ url_for('register') }}?role=worker" class="text-link">أنشئ حساب عامل <span>←</span></a><div class="role-watermark">☘</div></article>
+  </div>
+</section>
+
+<section class="section-block jobs-preview">
+  <div class="section-heading"><div><span class="eyebrow">فرص مختارة</span><h2>أحدث عروض العمل</h2><p>تصفّح الفرص المنشورة والمعتمدة.</p></div><a class="btn btn-outline" href="{{ url_for('jobs') }}">كل العروض ←</a></div>
+  {% if jobs %}<div class="job-grid">{% for job in jobs %}<article class="job-card"><div class="job-card-top"><span class="job-category">{{ job.category }}</span><span class="status status-approved">متاح</span></div><h3><a href="{{ url_for('job_detail', job_id=job.id) }}">{{ job.title }}</a></h3><div class="job-meta"><span>📍 {{ job.city }}</span><span>👥 {{ job.workers_needed }} عمال</span></div><div class="job-bottom"><div><b>{{ '{:,.0f}'.format(job.wage) }} دج</b><small>/ {{ job.wage_type }}</small></div><a href="{{ url_for('job_detail', job_id=job.id) }}" class="icon-arrow">←</a></div></article>{% endfor %}</div>{% else %}<div class="empty-state"><span>🌱</span><h3>لا توجد عروض منشورة بعد</h3><p>ستظهر العروض الجديدة هنا بعد اعتمادها.</p></div>{% endif %}
+</section>
+<section class="cta-band"><div><span class="eyebrow eyebrow-light">ابدأ اليوم</span><h2>فرصة مناسبة قد تكون أقرب مما تتوقع.</h2><p>أنشئ حسابك وانضم إلى مجتمع فلاحي.</p></div><a class="btn btn-white btn-lg" href="{{ url_for('register') }}">إنشاء حساب مجاني <span>←</span></a></section>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#116b3b">
+  <meta name="description" content="فلاحي منصة رقمية تربط الفلاحين بالعمال الباحثين عن فرص العمل الزراعي.">
+  <title>{% block title %}فلاحي | Fellahi{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="فلاحي - الصفحة الرئيسية">
+        <span class="brand-mark">🌱</span><span><b>فلاحي</b><small>FELLAHI</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <nav class="main-nav">
+        <a href="{{ url_for('index') }}">الرئيسية</a>
+        <a href="{{ url_for('jobs') }}">عروض العمل</a>
+        {% if g.user %}
+          <a href="{{ url_for('dashboard') }}">لوحة التحكم</a>
+          {% if g.user.role == 'farmer' %}<a href="{{ url_for('farmer_jobs') }}">عروضي</a>{% endif %}
+          {% if g.user.role in ['farmer','worker'] %}<a href="{{ url_for('applications') }}">{% if g.user.role == 'farmer' %}طلبات العمال{% else %}طلباتي{% endif %}</a>{% endif %}
+          {% if g.user.role == 'admin' %}<a href="{{ url_for('admin_users') }}">المستخدمون</a>{% endif %}
+        {% endif %}
+      </nav>
+      <div class="nav-actions">
+        {% if g.user %}
+          <a class="user-chip" href="{{ url_for('profile') }}"><span class="avatar-mini">{{ g.user.name[:1] }}</span><span>{{ g.user.name }}</span></a>
+          <form action="{{ url_for('logout') }}" method="post" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-ghost btn-sm" type="submit">خروج</button></form>
+        {% else %}
+          <a class="btn btn-ghost btn-sm" href="{{ url_for('login') }}">تسجيل الدخول</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('register') }}">إنشاء حساب</a>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="main-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}"><span>{{ message }}</span><button type="button" class="flash-close" aria-label="إغلاق">×</button></div>{% endfor %}</div>{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="footer">
+      <div class="footer-brand"><span>🌱</span><b>فلاحي</b><small>نقرّب فرص العمل من أهل الأرض</small></div>
+      <span>© {{ 2026 }} فلاحي — منصة العمل الفلاحي</span>
+    </footer>
+  </div>
+</body>
+</html>
